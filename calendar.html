@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Календарь настроения — Дневник настроения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-spacer"></div>
+        <h1 class="logo">Календарь настроения</h1>
+        <div class="user-panel">
+          <a href="/" class="btn btn-light">← В дневник</a>
+          <button id="calendar-logout-btn" class="btn btn-ghost" type="button">
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <div id="calendar-status-card" class="card hidden">
+        <h2 id="calendar-status-title">Требуется вход</h2>
+        <p id="calendar-status-text" class="card-subtitle"></p>
+        <div class="modal-actions">
+          <a href="/" class="btn btn-primary">Перейти на главную</a>
+        </div>
+      </div>
+
+      <section id="calendar-content" class="hidden">
+        <p class="card-subtitle" style="margin-bottom: 14px">
+          Вы вошли как: <strong id="calendar-current-email">—</strong>
+        </p>
+
+        <div class="card">
+          <div class="calendar-toolbar">
+            <div>
+              <h2 id="calendar-month-title">Месяц</h2>
+              <p class="card-subtitle">
+                Нажмите на день с записью, чтобы посмотреть подробности
+              </p>
+            </div>
+            <div class="calendar-nav">
+              <button
+                id="prev-month-btn"
+                class="btn btn-secondary"
+                type="button"
+              >
+                ← Назад
+              </button>
+              <button
+                id="today-month-btn"
+                class="btn btn-secondary"
+                type="button"
+              >
+                Текущий месяц
+              </button>
+              <button
+                id="next-month-btn"
+                class="btn btn-secondary"
+                type="button"
+              >
+                Вперёд →
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-legend" aria-label="Шкала оценок настроения">
+            <span class="legend-item">
+              <span class="legend-swatch mood-1"></span>1 — Тяжёлое
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch mood-2"></span>2 — Пониженное
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch mood-3"></span>3 — Нейтральное
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch mood-4"></span>4 — Хорошее
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch mood-5"></span>5 — Отличное
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch mood-empty"></span>Нет записей
+            </span>
+          </div>
+
+          <div class="calendar-weekdays">
+            <div>Пн</div>
+            <div>Вт</div>
+            <div>Ср</div>
+            <div>Чт</div>
+            <div>Пт</div>
+            <div>Сб</div>
+            <div>Вс</div>
+          </div>
+
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+
+        <div id="calendar-day-detail" class="card">
+          <div class="list-header">
+            <div>
+              <h2 id="selected-day-title">Выберите день в календаре</h2>
+              <p id="selected-day-subtitle" class="card-subtitle">
+                Здесь появятся оценки настроения, часы сна и заметки за
+                выбранную дату
+              </p>
+            </div>
+          </div>
+          <div id="selected-day-entries" class="day-entries-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-title">Дневник настроения</span>
+        <span class="footer-text"
+          >Забота о себе начинается с внимания к своим чувствам</span
+        >
+      </div>
+    </footer>
+
+    <script src="/calendar.js"></script>
+  </body>
+</html>

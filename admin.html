@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель администратора — Дневник настроения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-spacer"></div>
+        <h1 class="logo">Панель администратора</h1>
+        <div id="admin-user-panel" class="user-panel">
+          <a href="/" class="btn btn-light">← В дневник</a>
+          <button id="admin-logout-btn" class="btn btn-ghost" type="button">
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <div id="admin-status-card" class="card hidden">
+        <h2 id="admin-status-title">Доступ ограничен</h2>
+        <p id="admin-status-text" class="card-subtitle"></p>
+        <div class="modal-actions">
+          <a href="/" class="btn btn-primary">Перейти на главную</a>
+        </div>
+      </div>
+
+      <section id="admin-content" class="hidden">
+        <p class="card-subtitle admin-current-user">
+          Вы вошли как: <strong id="admin-current-email">—</strong>
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Всего пользователей</span>
+            <strong id="admin-stat-users" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Всего записей</span>
+            <strong id="admin-stat-entries" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Среднее настроение</span>
+            <strong id="admin-stat-mood" class="stat-value">0 / 5</strong>
+          </div>
+        </div>
+
+        <div class="card admin-section-card">
+          <div class="list-header">
+            <div>
+              <h2>Пользователи системы</h2>
+              <p class="card-subtitle">Список зарегистрированных аккаунтов</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Имя пользователя</th>
+                  <th>Email</th>
+                  <th class="col-nowrap">Роль</th>
+                  <th class="col-nowrap">Записей</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card admin-section-card">
+          <div class="list-header">
+            <div>
+              <h2>Все записи пользователей</h2>
+              <p class="card-subtitle">
+                Общий список наблюдений по аккаунтам с возможностью удаления
+              </p>
+            </div>
+            <input
+              id="admin-search-input"
+              type="search"
+              class="search-input"
+              placeholder="Поиск по записям..."
+              aria-label="Поиск по всем записям"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th class="col-date">Дата</th>
+                  <th class="col-nowrap">Настроение</th>
+                  <th class="col-nowrap">Сон</th>
+                  <th>Погода</th>
+                  <th>Активность</th>
+                  <th>Заметка</th>
+                  <th class="col-nowrap">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="admin-entries-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-title">Дневник настроения</span>
+        <span class="footer-text"
+          >Забота о себе начинается с внимания к своим чувствам</span
+        >
+      </div>
+    </footer>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

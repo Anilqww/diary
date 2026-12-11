@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дневник настроения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-spacer"></div>
+        <h1 class="logo">Дневник настроения</h1>
+        <div id="header-actions" class="header-actions">
+          <button id="open-register-btn" class="btn btn-ghost" type="button">
+            Регистрация
+          </button>
+          <button id="open-login-btn" class="btn btn-light" type="button">
+            Вход
+          </button>
+        </div>
+        <div id="user-panel" class="user-panel hidden">
+          <a href="/calendar.html" class="btn btn-light"> Календарь </a>
+          <a id="admin-link" href="/admin.html" class="btn btn-light hidden">
+            Админ-панель
+          </a>
+          <button id="logout-btn" class="btn btn-ghost" type="button">
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="auth-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
+      <div class="auth-card">
+        <div class="auth-top">
+          <h2 id="auth-modal-title" class="auth-modal-title">Вход в аккаунт</h2>
+          <button
+            id="close-auth-modal"
+            class="btn-close"
+            type="button"
+            aria-label="Закрыть окно"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="login-form" class="form">
+          <label>
+            Email
+            <input id="login-email" type="email" required />
+          </label>
+          <label>
+            Пароль
+            <input id="login-password" type="password" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+
+        <form id="register-form" class="form hidden">
+          <label>
+            Имя пользователя
+            <input id="reg-username" type="text" required />
+          </label>
+          <label>
+            Email
+            <input id="reg-email" type="email" required />
+          </label>
+          <label>
+            Пароль
+            <input id="reg-password" type="password" required minlength="4" />
+          </label>
+          <button class="btn btn-primary" type="submit">
+            Зарегистрироваться
+          </button>
+        </form>
+
+        <p id="auth-error" class="error-text" role="alert"></p>
+      </div>
+    </div>
+
+    <div
+      id="edit-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-modal-title"
+    >
+      <div class="auth-card edit-modal-card">
+        <div class="auth-top">
+          <h2 id="edit-modal-title" class="auth-modal-title">
+            Редактировать запись
+          </h2>
+          <button
+            id="close-edit-modal"
+            class="btn-close"
+            type="button"
+            aria-label="Закрыть окно"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="edit-entry-form" class="form">
+          <input id="edit-entry-id" type="hidden" />
+          <label>
+            Дата
+            <input id="edit-entry-date" type="date" required />
+          </label>
+          <label>
+            Оценка настроения (1–5)
+            <select id="edit-mood-score" required>
+              <option value="5">5 — Отличное</option>
+              <option value="4">4 — Хорошее</option>
+              <option value="3">3 — Нейтральное</option>
+              <option value="2">2 — Пониженное</option>
+              <option value="1">1 — Тяжёлое</option>
+            </select>
+          </label>
+          <label>
+            Сон (часов)
+            <input
+              id="edit-sleep-hours"
+              type="number"
+              step="0.5"
+              min="0"
+              max="24"
+              required
+            />
+          </label>
+          <label>
+            Погода
+            <input id="edit-weather" type="text" required />
+          </label>
+          <label>
+            Активность дня
+            <input id="edit-activity" type="text" required />
+          </label>
+          <label>
+            Заметка
+            <input id="edit-note" type="text" />
+          </label>
+          <div class="modal-actions">
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <button
+              id="cancel-edit-btn"
+              class="btn btn-secondary"
+              type="button"
+            >
+              Отмена
+            </button>
+          </div>
+        </form>
+
+        <p id="edit-error" class="error-text" role="alert"></p>
+      </div>
+    </div>
+
+    <main class="container page-main">
+      <section id="landing-section" class="landing">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="landing-kicker">ВАШЕ ЛИЧНОЕ ПРОСТРАНСТВО</p>
+            <h2 class="hero-title">
+              Замечайте ритм своего состояния каждый день
+            </h2>
+            <p class="hero-text">
+              Отслеживайте настроение, сон, погоду и ежедневные активности в
+              одном месте. Постепенно вы сможете лучше замечать свои привычки и
+              закономерности.
+            </p>
+            <p class="hero-note">
+              Начните с небольшой записи о сегодняшнем дне.
+            </p>
+          </div>
+        </div>
+
+        <div class="features-heading">
+          <span></span>
+          <h2>Возможности дневника</h2>
+          <span></span>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <span class="highlight-number">01</span>
+            <h3>Оценка дня и сон</h3>
+            <p>
+              Записывайте настроение и количество часов сна, чтобы наблюдать за
+              своим самочувствием.
+            </p>
+          </article>
+          <article class="highlight-card">
+            <span class="highlight-number">02</span>
+            <h3>Погода и занятия</h3>
+            <p>
+              Учитывайте погоду и повседневные активности, которые сопровождают
+              ваш день.
+            </p>
+          </article>
+          <article class="highlight-card">
+            <span class="highlight-number">03</span>
+            <h3>Личное пространство</h3>
+            <p>
+              Добавляйте заметки и возвращайтесь к своим записям в любое удобное
+              время.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="diary-section" class="hidden">
+        <p class="card-subtitle" style="margin-bottom: 14px">
+          Вы вошли как: <strong id="current-user-email">—</strong>
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Всего записей</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Среднее настроение</span>
+            <strong id="stat-avg-mood" class="stat-value">0 / 5</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Средний сон</span>
+            <strong id="stat-avg-sleep" class="stat-value">0 ч</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Новая запись</h2>
+            <p class="card-subtitle">
+              Заполните основные показатели за день и добавьте короткую заметку
+            </p>
+          </div>
+          <form id="entry-form">
+            <div class="form-grid">
+              <label>
+                Дата
+                <input id="entry-date" type="date" required />
+              </label>
+              <label>
+                Оценка настроения (1–5)
+                <select id="mood-score" required>
+                  <option value="" disabled selected></option>
+                  <option value="5">5 — Отличное</option>
+                  <option value="4">4 — Хорошее</option>
+                  <option value="3">3 — Нейтральное</option>
+                  <option value="2">2 — Пониженное</option>
+                  <option value="1">1 — Тяжёлое</option>
+                </select>
+              </label>
+              <label>
+                Сон (часов)
+                <input
+                  id="sleep-hours"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="24"
+                  required
+                />
+              </label>
+              <label>
+                Погода
+                <input id="weather" type="text" required />
+              </label>
+              <label class="span-2">
+                Активность дня
+                <input id="activity" type="text" required />
+              </label>
+              <label class="span-2">
+                Заметка
+                <input id="note" type="text" />
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Добавить запись
+            </button>
+          </form>
+          <p id="entry-error" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="card">
+          <div class="list-header">
+            <div>
+              <h2>Мои записи</h2>
+              <p class="card-subtitle">
+                История ваших наблюдений с редактированием и поиском
+              </p>
+            </div>
+            <input
+              id="search-input"
+              type="search"
+              class="search-input"
+              placeholder="Поиск по записям..."
+              aria-label="Поиск по записям"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-date">Дата</th>
+                  <th class="col-nowrap">Настроение</th>
+                  <th class="col-nowrap">Сон</th>
+                  <th>Погода</th>
+                  <th>Активность</th>
+                  <th>Заметка</th>
+                  <th class="col-nowrap">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="entries-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-title">Дневник настроения</span>
+        <span class="footer-text"
+          >Забота о себе начинается с внимания к своим чувствам</span
+        >
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
